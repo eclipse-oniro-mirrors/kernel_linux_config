@@ -9,11 +9,22 @@
 
 ## 简介<a name="section11660541593"></a>
 
-OpenHarmony的Linux内核基于开源Linux内核LTS **4.19.y / 5.10.y** 分支演进，在此基线基础上，回合CVE补丁及OpenHarmony特性，作为OpenHarmony Common Kernel基线。针对不同的芯片，各厂商合入对应的板级驱动补丁，完成对OpenHarmony的基线适配。
+OpenHarmony 的 Linux 内核不是另起一套，而是在开源 Linux 内核长期支持（LTS）分支上打补丁演进：先回合 CVE 修复与 OpenHarmony 自有特性，形成 Common Kernel 基线；各芯片厂商再叠加自己的板级驱动补丁，完成单板适配。本仓存放的是这些内核的 **defconfig 配置**，通俗说就是一份“内核要打开哪些功能、关掉哪些”的开关清单。
 
-Linux社区LTS 4.19.y分支信息请查看[kernel官网](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-4.19.y)；
+当前活跃维护两条基线：
 
-Linux社区LTS 5.10.y分支信息请查看[kernel官网](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-5.10.y)。
+| 内核版本 | 目录 | 已覆盖平台 |
+| --- | --- | --- |
+| 5.10.y | `linux-5.10` | rk3568、hispark\_taurus、imx8mm、unionpi\_tiger、yangfan、qemu |
+| 6.6.y | `linux-6.6` | hispark\_aifly、rk3568、rk3588 |
+
+另有 `linux-4.19` 一份存量配置：仅 arm32，只有 HiSpark Taurus 的 small / standard 两套 defconfig，没有分层目录，2022 年后未再更新。
+
+两条活跃基线内部按五层组织：`base_defconfig`（不可覆盖）→ `type/` → `form/`（可缺省）→ `芯片平台/` → `product/`（可缺省），编译时逐层叠加、后层覆盖前层。各层含义与对应的编译参数见[内核的Config组成模块](#section28381947133910)。
+
+近期新增：Linux 6.6 基线及 HiSpark AiFly（`hispark_aifly`）单板配置、rk3588 平台配置与 TEE 多核支持、QEMU 最小系统配置（没有开发板也能把内核跑起来做验证）。
+
+Linux 社区 LTS 分支信息见 kernel 官网：[5.10.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-5.10.y)、[6.6.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-6.6.y)；历史版本见 [4.19.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-4.19.y)。
 
 ## 目录<a name="section161941989596"></a>
 

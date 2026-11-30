@@ -9,11 +9,22 @@
 
 ## Introduction<a name="section11660541593"></a>
 
-Evolved from the open-source Linux kernel LTS 4.19.y and 5.10.y, the OpenHarmony Linux kernel has incorporated CVE patches and OpenHarmony features as the OpenHarmony common kernel baseline. Vendors can complete the kernel adaptation by applying the driver patches for boards.
+The OpenHarmony Linux kernel is not a separate fork. It evolves on top of the upstream Linux LTS branches by backporting CVE fixes and OpenHarmony features to form the OpenHarmony common kernel baseline; vendors then apply their own board driver patches on top to complete adaptation. This repository stores the **defconfig** files of those kernels — in plain terms, the switch list that decides which kernel features are on and which are off.
 
-For more information about Linux LTS 4.19.y, visit the [official kernel website](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-4.19.y).
+Two baselines are actively maintained:
 
-For more information about Linux LTS 5.10.y, visit the [official kernel website](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-5.10.y).
+| Kernel | Directory | Platforms covered |
+| --- | --- | --- |
+| 5.10.y | `linux-5.10` | rk3568, hispark\_taurus, imx8mm, unionpi\_tiger, yangfan, qemu |
+| 6.6.y | `linux-6.6` | hispark\_aifly, rk3568, rk3588 |
+
+A legacy `linux-4.19` set is kept as well: arm32 only, with just the HiSpark Taurus small and standard defconfigs, no layered directories, and no updates since 2022.
+
+Within the two active baselines the configuration is organized in five layers: `base_defconfig` (not overridable) → `type/` → `form/` (optional) → `chip platform/` → `product/` (optional), stacked in this order at build time with later layers overriding earlier ones. See [Composition of Config](#section28381947133910) for the meaning of each layer and the build parameter that selects it.
+
+Recently added: the Linux 6.6 baseline with HiSpark AiFly (`hispark_aifly`) board configuration, rk3588 platform configuration with TEE multi-core support, and the QEMU minimal-system configuration (so the kernel can boot and be verified without real hardware).
+
+For more information about the upstream LTS branches, visit the official kernel website: [5.10.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-5.10.y), [6.6.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-6.6.y); for the legacy branch see [4.19.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=linux-4.19.y).
 
 ## Composition of Config<a name="section28381947133910"></a>
 
